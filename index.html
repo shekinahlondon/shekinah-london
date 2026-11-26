@@ -153,7 +153,7 @@
               <label class="check check-card">
                 <input type="checkbox" id="hasKids">
                 <span class="check-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span>
-                <span><b>I'd like to register my children</b><span class="hint" style="display:block;margin-top:2px">So our Children's and Teens teams can welcome and look after them. <span class="opt">Optional</span></span></span>
+                <span><b>I'd like to register my children</b><span class="hint" style="display:block;margin-top:2px">So our Children's and NextGen teams can welcome and look after them. <span class="opt">Optional</span></span></span>
               </label>
               <div id="kidsWrap" hidden>
                 <div id="kids"></div>
@@ -188,7 +188,7 @@
               <label class="check check-card">
                 <input type="checkbox" id="youth_group" name="youth_group" value="yes">
                 <span class="check-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span>
-                <span><b>I'm aged 18–25. Add me to the Youth group</b><span class="hint" style="display:block;margin-top:2px">Our WhatsApp group for young adults. <span class="opt">Optional</span></span></span>
+                <span><b>I'm aged 18–25. Add me to The NextGen</b><span class="hint" style="display:block;margin-top:2px">Our WhatsApp group for ages 13–25. <span class="opt">Optional</span></span></span>
               </label>
             </div>
 
@@ -579,20 +579,20 @@
       list.push({ title: "Join the Shekinah Nation London community", link: out.community_link });
       if (out.team_link) list.push({ title: `Join the ${out.team_name} team group`, link: out.team_link });
       else if (out.team_name) list.push({ title: `${out.team_name} team`, note: "Your team lead will add you to the group shortly." });
-      if (out.youth_link) list.push({ title: "Join the Youth group (18–25)", link: out.youth_link });
+      if (out.youth_link) list.push({ title: "Join The NextGen (ages 13–25)", link: out.youth_link });
     }
     if (out.teens && out.teens.length) {
       const names = out.teens.length === 1 ? out.teens[0] : out.teens.slice(0, -1).join(", ") + " and " + out.teens.slice(-1);
       $("#teensCard").hidden = false;
       if (out.teens_link) {
-        $("#teensText").textContent = `${names} can join our Teens WhatsApp group (ages 13–17). Add them yourself, or share the link with them.`;
-        $("#teensActions").innerHTML = `<a class="btn btn-wa" href="${esc(out.teens_link)}" target="_blank" rel="noopener">Open Teens group</a> <button type="button" class="btn btn-save" id="shareTeens">Share link</button>`;
+        $("#teensText").textContent = `${names} can join The NextGen, our WhatsApp group for ages 13–25. Add them yourself, or share the link with them.`;
+        $("#teensActions").innerHTML = `<a class="btn btn-wa" href="${esc(out.teens_link)}" target="_blank" rel="noopener">Open The NextGen</a> <button type="button" class="btn btn-save" id="shareTeens">Share link</button>`;
         $("#shareTeens").onclick = async () => {
-          const text = `Join the Shekinah Nation London Teens group: ${out.teens_link}`;
+          const text = `Join The NextGen at Shekinah Nation London: ${out.teens_link}`;
           try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(out.teens_link); $("#shareTeens").textContent = "Link copied"; } } catch {}
         };
       } else {
-        $("#teensText").textContent = `Our Teens leaders will be in touch about the Teens group (ages 13–17) for ${names}.`;
+        $("#teensText").textContent = `Our NextGen leaders will be in touch about The NextGen (ages 13–25) for ${names}.`;
       }
     }
     if (out.children_saved) $("#meText").textContent = `We've saved ${out.children_saved === 1 ? "your child's details" : `your ${out.children_saved} children's details`}. You can see your pass, update your details and add more children any time.`;

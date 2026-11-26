@@ -118,7 +118,7 @@
 
     <div class="me-card" id="familyCard">
       <h2>My family</h2>
-      <p class="sub">Register your children so our Children's and Teens teams can welcome and look after them.</p>
+      <p class="sub">Register your children so our Children's and NextGen teams can welcome and look after them.</p>
       <div id="kidsList"></div>
       <div id="kidEditor"></div>
       <div class="row-actions"><button class="btn btn-dark btn-sm" id="addKid">+ Add a child</button></div>
@@ -257,7 +257,7 @@
     $("#kidsList").innerHTML = kids.length ? kids.map((k) => {
       const a = age(k.date_of_birth), teen = a >= 13;
       return `<div class="kidrow"><div class="kidav">${esc(k.first_name[0] || "")}</div>
-        <div class="grow"><b>${esc(k.first_name)} ${esc(k.last_name || "")}</b><span class="tag ${teen ? "teen" : ""}">${teen ? "Teens" : "Children's"}</span>
+        <div class="grow"><b>${esc(k.first_name)} ${esc(k.last_name || "")}</b><span class="tag ${teen ? "teen" : ""}">${teen ? "NextGen" : "Children's"}</span>
         <small>${a} year${a === 1 ? "" : "s"} old · born ${nice(k.date_of_birth)}${k.notes ? " · notes added" : ""}</small></div>
         <button type="button" class="linkbtn" data-edit="${k.id}">Edit</button></div>`;
     }).join("") : '<p class="muted small" style="margin:0">No children added yet.</p>';
@@ -265,10 +265,10 @@
     $("#addKid").hidden = kids.length >= 12;
     const teens = kids.filter((k) => age(k.date_of_birth) >= 13);
     $("#teensBox").innerHTML = teens.length ? `<div class="note" style="margin-top:16px"><span>${cfg.teens_link
-      ? `<b>Teens WhatsApp group (13–17).</b> ${esc(teens.map((k) => k.first_name).join(" and "))} can join. Add them yourself or share the link with them.<br><a class="btn btn-wa" style="margin-top:10px" href="${esc(cfg.teens_link)}" target="_blank" rel="noopener">Open Teens group</a> <button type="button" class="btn btn-line btn-sm" id="shareTeens" style="margin-top:10px">Share link</button>`
-      : "Our Teens leaders will be in touch about the Teens group (13–17)."}</span></div>` : "";
+      ? `<b>The NextGen (ages 13–25).</b> ${esc(teens.map((k) => k.first_name).join(" and "))} can join our WhatsApp group. Add them yourself or share the link with them.<br><a class="btn btn-wa" style="margin-top:10px" href="${esc(cfg.teens_link)}" target="_blank" rel="noopener">Open The NextGen</a> <button type="button" class="btn btn-line btn-sm" id="shareTeens" style="margin-top:10px">Share link</button>`
+      : "Our NextGen leaders will be in touch about The NextGen (ages 13–25)."}</span></div>` : "";
     const st = $("#shareTeens");
-    if (st) st.onclick = async () => { try { if (navigator.share) await navigator.share({ text: `Join the Shekinah Nation London Teens group: ${cfg.teens_link}` }); else { await navigator.clipboard.writeText(cfg.teens_link); st.textContent = "Link copied"; } } catch {} };
+    if (st) st.onclick = async () => { try { if (navigator.share) await navigator.share({ text: `Join The NextGen at Shekinah Nation London: ${cfg.teens_link}` }); else { await navigator.clipboard.writeText(cfg.teens_link); st.textContent = "Link copied"; } } catch {} };
   }
   $("#kidsList").addEventListener("click", (e) => { const b = e.target.closest("[data-edit]"); if (b) kidEditor(P().children.find((k) => k.id === b.dataset.edit)); });
   $("#addKid").onclick = () => kidEditor(null);
@@ -332,7 +332,7 @@
       <div class="grp"><div class="grow"><b>My serving team</b>
         <select id="teamSel" style="margin-top:8px;height:44px"><option value="">Not in a team yet</option>${teams.map((t) => `<option value="${t.id}" ${t.id === m.team_id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></div>
         ${team?.whatsapp_link ? `<a class="btn btn-wa" href="${esc(team.whatsapp_link)}" target="_blank" rel="noopener">Group</a>` : ""}</div>
-      <div class="grp"><div class="grow"><label class="check" style="margin:0"><input type="checkbox" id="youthChk" ${m.youth_group ? "checked" : ""}>${CB}<span><b>Youth group (18–25)</b><small>For young adults</small></span></label></div>
+      <div class="grp"><div class="grow"><label class="check" style="margin:0"><input type="checkbox" id="youthChk" ${m.youth_group ? "checked" : ""}>${CB}<span><b>The NextGen</b><small>Our group for ages 13–25. Tick if you're 18–25</small></span></label></div>
         ${m.youth_group && cfg.youth_link ? `<a class="btn btn-wa" href="${esc(cfg.youth_link)}" target="_blank" rel="noopener">Join</a>` : ""}</div>
       <div class="msg" id="grpMsg" hidden></div>`;
     $("#teamSel").onchange = async (e) => {
