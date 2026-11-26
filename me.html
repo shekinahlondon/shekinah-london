@@ -332,7 +332,7 @@
       <div class="grp"><div class="grow"><b>My serving team</b>
         <select id="teamSel" style="margin-top:8px;height:44px"><option value="">Not in a team yet</option>${teams.map((t) => `<option value="${t.id}" ${t.id === m.team_id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></div>
         ${team?.whatsapp_link ? `<a class="btn btn-wa" href="${esc(team.whatsapp_link)}" target="_blank" rel="noopener">Group</a>` : ""}</div>
-      <div class="grp"><div class="grow"><label class="check" style="margin:0"><input type="checkbox" id="youthChk" ${m.youth_group ? "checked" : ""}>${CB}<span><b>The NextGen</b><small>Our group for ages 13–25. Tick if you're 18–25</small></span></label></div>
+      <div class="grp"><div class="grow"><label class="check" style="margin:0"><input type="checkbox" id="youthChk" ${m.youth_group ? "checked" : ""}>${CB}<span><b>Join The NextGen</b><small>Our WhatsApp group for young people. Tick this if you're aged 18–25. Parents can add their 13–17s under My family.</small></span></label></div>
         ${m.youth_group && cfg.youth_link ? `<a class="btn btn-wa" href="${esc(cfg.youth_link)}" target="_blank" rel="noopener">Join</a>` : ""}</div>
       <div class="msg" id="grpMsg" hidden></div>`;
     $("#teamSel").onchange = async (e) => {
