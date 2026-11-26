@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Shekinah · Shekinah Nation London</title>
+<meta name="description" content="Your home. Your community. Your journey.">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="welcome.css">
+<style>
+  .me-wrap { max-width: 620px; margin: 0 auto; padding: 18px 12px 40px; }
+  .me-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 14px; }
+  .me-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--forest); }
+  .me-brand img { width: 44px; height: 44px; }
+  .me-brand b { display: block; font-size: .95rem; letter-spacing: .02em; }
+  .me-brand span { font-size: .78rem; color: var(--muted); }
+  .me-card { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px; margin: 0 0 14px; }
+  @media (min-width: 560px) { .me-card { padding: 24px 26px; } }
+  .me-card h2 { font-size: 1.3rem; margin: 0 0 4px; }
+  .me-card > .sub { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+  .hello { padding: 6px 4px 18px; }
+  .hello h1 { margin-bottom: 4px; }
+  .switch { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .switch button { border: 1px solid var(--line-strong); background: var(--white); border-radius: 999px; padding: 6px 12px; font: 600 .84rem "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+  .switch button.on { background: var(--forest); color: #fff; border-color: var(--forest); }
+  .btn-sm { height: 40px; padding: 0 16px; font-size: .9rem; border-radius: 10px; }
+  .btn-line { background: var(--white); color: var(--forest); border: 1.5px solid var(--forest); }
+  .btn-line:hover { background: var(--emerald-50); }
+  .btn-dark { background: var(--forest); color: #fff; }
+  .row-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .msg { border-radius: 10px; padding: 10px 12px; font-size: .88rem; font-weight: 500; margin-top: 12px; }
+  .msg.ok { background: #EAF5EF; color: #1E6B45; }
+  .msg.err { background: var(--err-50); color: var(--err); }
+  .kidrow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-soft, #EEEBE4); }
+  .kidrow:last-of-type { border-bottom: 0; }
+  .kidav { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--forest); display: grid; place-items: center; font-weight: 700; flex: 0 0 auto; }
+  .kidrow .grow { flex: 1; min-width: 0; }
+  .kidrow small { display: block; color: var(--muted); font-size: .8rem; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 2px 8px; background: var(--emerald-50); color: var(--forest); margin-left: 6px; vertical-align: middle; }
+  .tag.teen { background: var(--gold); }
+  .kidform { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-top: 12px; background: #FCFBF8; }
+  .grp { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EEEBE4; }
+  .grp:last-child { border-bottom: 0; }
+  .grp .grow { flex: 1; }
+  .grp small { display: block; color: var(--muted); font-size: .8rem; }
+  .stat-big { font-family: "Fraunces", Georgia, serif; font-size: 2.4rem; line-height: 1; color: var(--forest); }
+  .dates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .dates span { background: #F3F1EB; border-radius: 999px; padding: 4px 10px; font-size: .8rem; }
+  .pref { display: grid; gap: 12px; }
+  .avrow { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .avrow .avatar { width: 64px; height: 64px; }
+  .code-input { font: 700 1.5rem ui-monospace, Menlo, monospace !important; letter-spacing: .3em; text-align: center; }
+  .center { text-align: center; }
+  .muted { color: var(--muted); }
+  .small { font-size: .84rem; }
+  .loading { padding: 40px 0; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="me-wrap">
+  <header class="me-top">
+    <a class="me-brand" href="./"><img src="logo.png" alt="" width="44" height="44"><span><b>My Shekinah</b>Shekinah Nation London</span></a>
+    <button class="btn btn-line btn-sm" id="signOut" hidden>Sign out</button>
+  </header>
+
+  <!-- ===== Sign in ===== -->
+  <section id="signin" hidden>
+    <div class="me-card">
+      <p class="eyebrow">My Shekinah</p>
+      <h1>Sign in</h1>
+      <p class="lead" style="margin:0 0 18px">Your home. Your community. Your journey. Enter the email you registered with and we'll send you a one-time code. There's no password to remember.</p>
+      <form id="emailForm" novalidate>
+        <div class="field" style="margin:0">
+          <label class="label" for="em">Email address</label>
+          <input id="em" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com">
+        </div>
+        <div class="msg err" id="emErr" hidden></div>
+        <div class="row-actions"><button class="btn btn-primary" id="emBtn" style="max-width:none;margin:0">Send my code</button></div>
+      </form>
+      <form id="codeForm" novalidate hidden>
+        <p id="codeSent" class="small" style="margin:0 0 12px"></p>
+        <div class="field" style="margin:0">
+          <label class="label" for="code">Your code</label>
+          <input id="code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••••">
+        </div>
+        <div class="msg err" id="codeErr" hidden></div>
+        <div class="row-actions">
+          <button class="btn btn-primary" id="codeBtn" style="max-width:none;margin:0">Sign in</button>
+          <button type="button" class="linkbtn quiet" id="changeEmail">Use a different email</button>
+        </div>
+      </form>
+    </div>
+    <p class="center small muted">Not registered yet? <a href="./">Fill our welcome form</a>.<br>No email on your record? Speak to our welcome team on Sunday.</p>
+  </section>
+
+  <div id="loading" class="loading">Loading…</div>
+
+  <!-- ===== Signed in ===== -->
+  <section id="app" hidden>
+    <div class="hello">
+      <p class="eyebrow">Welcome home</p>
+      <h1 id="hi"></h1>
+      <p class="lead" style="margin:0">Your home. Your community. Your journey.</p>
+      <div class="switch" id="switch" hidden></div>
+    </div>
+
+    <div class="me-card" id="passCard">
+      <h2>My pass</h2>
+      <p class="sub">Show this to an usher when you arrive on Sunday.</p>
+      <div class="pass-wrap">
+        <img class="pass" id="passImg" alt="Your My Shekinah check-in pass">
+        <a class="btn btn-save" id="passSave" download="my-shekinah-pass.png">Save my pass</a>
+      </div>
+    </div>
+
+    <div class="me-card" id="familyCard">
+      <h2>My family</h2>
+      <p class="sub">Register your children so our Children's and Teens teams can welcome and look after them.</p>
+      <div id="kidsList"></div>
+      <div id="kidEditor"></div>
+      <div class="row-actions"><button class="btn btn-dark btn-sm" id="addKid">+ Add a child</button></div>
+      <div id="teensBox"></div>
+    </div>
+
+    <div class="me-card">
+      <h2>My groups</h2>
+      <p class="sub">Your team and WhatsApp groups.</p>
+      <div id="groups"></div>
+    </div>
+
+    <div class="me-card">
+      <h2>My Sundays</h2>
+      <div id="sundays"></div>
+    </div>
+
+    <div class="me-card">
+      <h2>My details</h2>
+      <p class="sub">Keep these up to date so we can stay in touch.</p>
+      <form id="detailsForm" novalidate>
+        <div class="avrow">
+          <div class="avatar" id="meAvatar"></div>
+          <div>
+            <b class="small">Photo</b> <span class="opt">Optional</span>
+            <div class="photo-actions"><label class="linkbtn" for="mePhoto" tabindex="0" role="button" id="mePhotoBtn">Change photo</label></div>
+            <input id="mePhoto" type="file" accept="image/*" class="sr-only" tabindex="-1">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label class="label" for="d_first">First name</label><input id="d_first" type="text" autocomplete="given-name"></div>
+          <div class="field"><label class="label" for="d_last">Last name</label><input id="d_last" type="text" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label class="label" for="d_email">Email</label><input id="d_email" type="email" disabled>
+          <p class="hint">To change your email, contact us at <a href="mailto:hello@shekinahnationlondon.com">hello@shekinahnationlondon.com</a>.</p></div>
+        <div class="field"><label class="label" for="d_phone">Phone / WhatsApp</label><input id="d_phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><span class="label">Birthday</span><div id="d_dob"></div></div>
+        <div class="field"><label class="label" for="d_address">Home address <span class="opt">Optional</span></label><input id="d_address" type="text" autocomplete="street-address"></div>
+        <div class="field" style="max-width:220px"><label class="label" for="d_postcode">Postcode <span class="opt">Optional</span></label><input id="d_postcode" type="text" autocomplete="postal-code"></div>
+        <div class="pref" style="margin-top:6px">
+          <label class="check"><input type="checkbox" id="d_bday"><span class="check-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span><b>Celebrate my birthday</b> in the church WhatsApp community with a birthday card.</span></label>
+          <label class="check"><input type="checkbox" id="d_updates"><span class="check-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span><b>Send me church news and updates</b> by email, WhatsApp or text.</span></label>
+        </div>
+        <div class="msg" id="detailsMsg" hidden></div>
+        <div class="row-actions"><button class="btn btn-primary" id="saveDetails" style="max-width:none;margin:0">Save my details</button></div>
+      </form>
+    </div>
+
+    <p class="center small muted">Want your details removed? Email <a href="mailto:hello@shekinahnationlondon.com">hello@shekinahnationlondon.com</a>.</p>
+  </section>
+
+  <footer><b>My Shekinah</b> · Your home. Your community. Your journey.<br>Shekinah Nation London · Registered charity 1206699</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="pass.js"></script>
+<script>
+(() => {
+  const sb = supabase.createClient(SNL.SUPABASE_URL, SNL.SUPABASE_KEY, { auth: { persistSession: true, storageKey: "my-shekinah" } });
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const show = (id) => ["signin", "loading", "app"].forEach((x) => ($("#" + x).hidden = x !== id));
+  const nice = (iso, o = { day: "numeric", month: "short", year: "numeric" }) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", o);
+  function age(dob) { const t = new Date(), b = new Date(dob + "T12:00:00"); let a = t.getFullYear() - b.getFullYear(); if (t.getMonth() < b.getMonth() || (t.getMonth() === b.getMonth() && t.getDate() < b.getDate())) a--; return a; }
+  const CB = '<span class="check-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span>';
+  let profiles = [], cur = 0, cfg = {}, teams = [], pendingEmail = "";
+  const P = () => profiles[cur];
+
+  // ---------- Sign in ----------
+  function err(el, text) { el.textContent = text; el.hidden = !text; }
+  $("#emailForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("#em").value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err($("#emErr"), "Please enter a valid email address.");
+    err($("#emErr"), ""); $("#emBtn").disabled = true; $("#emBtn").textContent = "Sending…";
+    try {
+      const r = await fetch(`${SNL.SUPABASE_URL}/functions/v1/my-signin`, { method: "POST", headers: { apikey: SNL.SUPABASE_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+      const out = await r.json();
+      if (!out.ok) throw new Error(out.error);
+      pendingEmail = email;
+      $("#codeSent").innerHTML = `If <b>${esc(email)}</b> is registered with us, a code is on its way. Check your inbox (and spam folder).`;
+      $("#emailForm").hidden = true; $("#codeForm").hidden = false; $("#code").focus();
+    } catch (x) { err($("#emErr"), x.message || "Something went wrong. Please try again."); }
+    $("#emBtn").disabled = false; $("#emBtn").textContent = "Send my code";
+  });
+  $("#changeEmail").onclick = () => { $("#codeForm").hidden = true; $("#emailForm").hidden = false; $("#code").value = ""; err($("#codeErr"), ""); };
+  $("#codeForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const token = $("#code").value.replace(/\D/g, "");
+    if (token.length < 6) return err($("#codeErr"), "Please enter the code from your email.");
+    $("#codeBtn").disabled = true; $("#codeBtn").textContent = "Checking…";
+    const { error } = await sb.auth.verifyOtp({ email: pendingEmail, token, type: "email" });
+    $("#codeBtn").disabled = false; $("#codeBtn").textContent = "Sign in";
+    if (error) return err($("#codeErr"), "That code didn't work. Check it, or ask for a new one.");
+    err($("#codeErr"), ""); load();
+  });
+  $("#signOut").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+  // ---------- Load ----------
+  async function load() {
+    show("loading");
+    const [p, s, t] = await Promise.all([
+      sb.rpc("my_shekinah"),
+      sb.from("settings").select("key,value").in("key", ["community_link", "teens_link", "youth_link"]),
+      sb.from("teams").select("id,name,whatsapp_link").eq("active", true).order("sort_order"),
+    ]);
+    if (p.error) { await sb.auth.signOut(); show("signin"); return; }
+    profiles = p.data || []; teams = t.data || [];
+    cfg = Object.fromEntries((s.data || []).map((r) => [r.key, r.value]));
+    if (!profiles.length) {
+      show("signin"); $("#signOut").hidden = false;
+      err($("#emErr"), "We couldn't find a registration for this email. Please fill our welcome form, or speak to our welcome team.");
+      return;
+    }
+    $("#signOut").hidden = false;
+    show("app"); render();
+  }
+
+  function render() {
+    const m = P();
+    $("#hi").textContent = `Welcome home, ${m.first_name}!`;
+    const sw = $("#switch");
+    sw.hidden = profiles.length < 2;
+    sw.innerHTML = profiles.map((x, i) => `<button type="button" class="${i === cur ? "on" : ""}" data-i="${i}">${esc(x.first_name)}</button>`).join("");
+    sw.onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) { cur = +b.dataset.i; render(); } };
+    SNLPass.make({ name: m.first_name, code: m.member_code }).then((u) => { $("#passImg").src = u; $("#passSave").href = u; });
+    renderKids(); renderGroups(); renderSundays(); renderDetails();
+  }
+
+  // ---------- Family ----------
+  function renderKids() {
+    const kids = P().children || [];
+    $("#kidsList").innerHTML = kids.length ? kids.map((k) => {
+      const a = age(k.date_of_birth), teen = a >= 13;
+      return `<div class="kidrow"><div class="kidav">${esc(k.first_name[0] || "")}</div>
+        <div class="grow"><b>${esc(k.first_name)} ${esc(k.last_name || "")}</b><span class="tag ${teen ? "teen" : ""}">${teen ? "Teens" : "Children's"}</span>
+        <small>${a} year${a === 1 ? "" : "s"} old · born ${nice(k.date_of_birth)}${k.notes ? " · notes added" : ""}</small></div>
+        <button type="button" class="linkbtn" data-edit="${k.id}">Edit</button></div>`;
+    }).join("") : '<p class="muted small" style="margin:0">No children added yet.</p>';
+    $("#kidEditor").innerHTML = "";
+    $("#addKid").hidden = kids.length >= 12;
+    const teens = kids.filter((k) => age(k.date_of_birth) >= 13);
+    $("#teensBox").innerHTML = teens.length ? `<div class="note" style="margin-top:16px"><span>${cfg.teens_link
+      ? `<b>Teens WhatsApp group (13–17).</b> ${esc(teens.map((k) => k.first_name).join(" and "))} can join. Add them yourself or share the link with them.<br><a class="btn btn-wa" style="margin-top:10px" href="${esc(cfg.teens_link)}" target="_blank" rel="noopener">Open Teens group</a> <button type="button" class="btn btn-line btn-sm" id="shareTeens" style="margin-top:10px">Share link</button>`
+      : "Our Teens leaders will be in touch about the Teens group (13–17)."}</span></div>` : "";
+    const st = $("#shareTeens");
+    if (st) st.onclick = async () => { try { if (navigator.share) await navigator.share({ text: `Join the Shekinah Nation London Teens group: ${cfg.teens_link}` }); else { await navigator.clipboard.writeText(cfg.teens_link); st.textContent = "Link copied"; } } catch {} };
+  }
+  $("#kidsList").addEventListener("click", (e) => { const b = e.target.closest("[data-edit]"); if (b) kidEditor(P().children.find((k) => k.id === b.dataset.edit)); });
+  $("#addKid").onclick = () => kidEditor(null);
+  function kidEditor(k) {
+    const y = new Date().getFullYear();
+    const [ky, km, kd] = k ? k.date_of_birth.split("-").map(Number) : [0, 0, 0];
+    const opt = (v, cur, label) => `<option value="${v}" ${v === cur ? "selected" : ""}>${label}</option>`;
+    $("#kidEditor").innerHTML = `<form class="kidform" id="kidForm" novalidate>
+      <b>${k ? `Edit ${esc(k.first_name)}` : "Add a child"}</b>
+      <div class="row2" style="margin-top:10px">
+        <div class="field"><label class="label">First name</label><input type="text" id="kf" value="${esc(k?.first_name || "")}" autocapitalize="words"></div>
+        <div class="field"><label class="label">Last name</label><input type="text" id="kl" value="${esc(k ? k.last_name || "" : P().last_name)}" autocapitalize="words"></div>
+      </div>
+      <div class="field"><span class="label">Date of birth</span><div class="dob">
+        <select id="kd" aria-label="Day"><option value="">Day</option>${Array.from({ length: 31 }, (_, i) => opt(i + 1, kd, i + 1)).join("")}</select>
+        <select id="km" aria-label="Month"><option value="">Month</option>${SNL.MONTHS.map((n, i) => opt(i + 1, km, n)).join("")}</select>
+        <select id="ky" aria-label="Year"><option value="">Year</option>${Array.from({ length: 18 }, (_, i) => y - i).map((v) => opt(v, ky, v)).join("")}</select>
+      </div></div>
+      <div class="field"><label class="label">Anything we should know to keep them safe? <span class="opt">Optional</span></label>
+        <textarea id="kn" rows="2" placeholder="Allergies, medical needs, additional needs…">${esc(k?.notes || "")}</textarea>
+        <p class="hint">Only our church admin team can see this.</p></div>
+      <div class="msg err" id="kErr" hidden></div>
+      <div class="row-actions">
+        <button class="btn btn-dark btn-sm">${k ? "Save changes" : "Add child"}</button>
+        <button type="button" class="linkbtn quiet" id="kCancel">Cancel</button>
+        ${k ? `<button type="button" class="linkbtn" id="kDel" style="margin-left:auto;color:var(--err)">Remove</button>` : ""}
+      </div></form>`;
+    $("#addKid").hidden = true;
+    $("#kf").focus();
+    $("#kCancel").onclick = renderKids;
+    if (k) $("#kDel").onclick = async () => {
+      if (!confirm(`Remove ${k.first_name} from your family? This deletes their details.`)) return;
+      const { error } = await sb.rpc("delete_my_child", { p_id: k.id });
+      if (error) return err($("#kErr"), error.message);
+      P().children = P().children.filter((c) => c.id !== k.id); renderKids();
+    };
+    $("#kidForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = +$("#kd").value, mo = +$("#km").value, yr = +$("#ky").value;
+      const dt = d && mo && yr ? new Date(Date.UTC(yr, mo - 1, d)) : null;
+      if (!$("#kf").value.trim()) return err($("#kErr"), "Please enter their first name.");
+      if (!dt || dt.getUTCMonth() !== mo - 1) return err($("#kErr"), "Please choose their full date of birth.");
+      const child = { id: k?.id || "", first_name: $("#kf").value.trim(), last_name: $("#kl").value.trim(), date_of_birth: dt.toISOString().slice(0, 10), notes: $("#kn").value.trim() };
+      const { data, error } = await sb.rpc("save_my_child", { p_parent: P().id, c: child });
+      if (error) return err($("#kErr"), error.message);
+      child.id = data.id;
+      const list = P().children || (P().children = []);
+      const i = list.findIndex((c) => c.id === child.id);
+      if (i >= 0) list[i] = child; else list.push(child);
+      list.sort((a, b) => a.date_of_birth.localeCompare(b.date_of_birth));
+      renderKids();
+    });
+  }
+
+  // ---------- Groups ----------
+  function renderGroups() {
+    const m = P();
+    const team = teams.find((t) => t.id === m.team_id);
+    $("#groups").innerHTML = `
+      <div class="grp"><div class="grow"><b>WhatsApp community</b><small>News, events and all our groups</small></div>${cfg.community_link ? `<a class="btn btn-wa" href="${esc(cfg.community_link)}" target="_blank" rel="noopener">Join</a>` : ""}</div>
+      <div class="grp"><div class="grow"><b>My serving team</b>
+        <select id="teamSel" style="margin-top:8px;height:44px"><option value="">Not in a team yet</option>${teams.map((t) => `<option value="${t.id}" ${t.id === m.team_id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></div>
+        ${team?.whatsapp_link ? `<a class="btn btn-wa" href="${esc(team.whatsapp_link)}" target="_blank" rel="noopener">Group</a>` : ""}</div>
+      <div class="grp"><div class="grow"><label class="check" style="margin:0"><input type="checkbox" id="youthChk" ${m.youth_group ? "checked" : ""}>${CB}<span><b>Youth group (18–25)</b><small>For young adults</small></span></label></div>
+        ${m.youth_group && cfg.youth_link ? `<a class="btn btn-wa" href="${esc(cfg.youth_link)}" target="_blank" rel="noopener">Join</a>` : ""}</div>
+      <div class="msg" id="grpMsg" hidden></div>`;
+    $("#teamSel").onchange = async (e) => {
+      const v = e.target.value;
+      const { error } = await sb.rpc("update_my_profile", { p_id: m.id, p: { team_id: v } });
+      if (error) return flash("#grpMsg", error.message, false);
+      m.team_id = v ? +v : null; renderGroups(); flash("#grpMsg", "Team updated.", true);
+    };
+    $("#youthChk").onchange = async (e) => {
+      const { error } = await sb.rpc("update_my_profile", { p_id: m.id, p: { youth_group: e.target.checked } });
+      if (error) return flash("#grpMsg", error.message, false);
+      m.youth_group = e.target.checked; renderGroups();
+    };
+  }
+  function flash(sel, text, ok) { const el = $(sel); el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); el.hidden = false; }
+
+  // ---------- Sundays ----------
+  function renderSundays() {
+    const a = P().attendance || { count: 0, dates: [] };
+    $("#sundays").innerHTML = `<div class="stat-big">${a.count}</div><p class="muted small" style="margin:6px 0 0">Sunday${a.count === 1 ? "" : "s"} with us${a.count ? ` since ${nice(a.dates[a.dates.length - 1])}` : ""}. Thank you for being part of the family.</p>
+      ${a.dates.length ? `<div class="dates">${a.dates.map((d) => `<span>${nice(d, { day: "numeric", month: "short" })}</span>`).join("")}</div>` : ""}`;
+  }
+
+  // ---------- Details ----------
+  let photoUrl = "";
+  async function renderDetails() {
+    const m = P();
+    $("#d_first").value = m.first_name || ""; $("#d_last").value = m.last_name || "";
+    $("#d_email").value = m.email || ""; $("#d_phone").value = m.phone || "";
+    $("#d_address").value = m.address || ""; $("#d_postcode").value = m.postcode || "";
+    $("#d_bday").checked = !!m.birthday_share; $("#d_updates").checked = !!m.updates_consent;
+    SNL.dobFields($("#d_dob"), m.date_of_birth, false);
+    $("#detailsMsg").hidden = true;
+    const av = $("#meAvatar");
+    av.textContent = (m.first_name[0] || "") + (m.last_name[0] || "");
+    if (m.photo_path) {
+      const { data } = await sb.storage.from("member-photos").createSignedUrl(m.photo_path, 3600);
+      if (data?.signedUrl) av.innerHTML = `<img src="${data.signedUrl}" alt="Your photo">`;
+    }
+  }
+  $("#mePhotoBtn").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#mePhoto").click(); } });
+  $("#mePhoto").addEventListener("change", async () => {
+    const f = $("#mePhoto").files[0]; if (!f) return;
+    const m = P();
+    flash("#detailsMsg", "Uploading photo…", true);
+    try {
+      const file = await shrink(f);
+      const path = `${m.id}/${crypto.randomUUID()}.jpg`;
+      const up = await sb.storage.from("member-photos").upload(path, file, { contentType: "image/jpeg" });
+      if (up.error) throw up.error;
+      const { error } = await sb.rpc("update_my_profile", { p_id: m.id, p: { photo_path: path } });
+      if (error) throw error;
+      if (m.photo_path) sb.storage.from("member-photos").remove([m.photo_path]);
+      m.photo_path = path; await renderDetails(); flash("#detailsMsg", "Photo updated.", true);
+    } catch (x) { flash("#detailsMsg", "Couldn't upload the photo: " + (x.message || x), false); }
+    $("#mePhoto").value = "";
+  });
+  async function shrink(file) {
+    const bmp = await createImageBitmap(file);
+    const sc = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((res) => c.toBlob(res, "image/jpeg", 0.85));
+  }
+  $("#detailsForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const m = P();
+    const dob = SNL.dobValue($("#d_dob"));
+    if (!$("#d_first").value.trim() || !$("#d_last").value.trim()) return flash("#detailsMsg", "Please enter your first and last name.", false);
+    if (dob === null) return flash("#detailsMsg", "Please choose both the day and the month of your birthday.", false);
+    const oldY = (m.date_of_birth || "").slice(0, 4);
+    const keepYear = dob && oldY && +oldY !== SNL.NO_YEAR ? oldY + dob.slice(4) : dob;
+    const okDate = keepYear && new Date(keepYear + "T12:00:00Z").toISOString().slice(0, 10) === keepYear;
+    const p = { first_name: $("#d_first").value, last_name: $("#d_last").value, phone: $("#d_phone").value, address: $("#d_address").value,
+      postcode: $("#d_postcode").value, date_of_birth: dob ? (okDate ? keepYear : dob) : "", birthday_share: $("#d_bday").checked, updates_consent: $("#d_updates").checked };
+    $("#saveDetails").disabled = true;
+    const { error } = await sb.rpc("update_my_profile", { p_id: m.id, p });
+    $("#saveDetails").disabled = false;
+    if (error) return flash("#detailsMsg", error.message, false);
+    Object.assign(m, { ...p, date_of_birth: p.date_of_birth || null, first_name: p.first_name.trim(), last_name: p.last_name.trim() });
+    $("#hi").textContent = `Welcome home, ${m.first_name}!`;
+    flash("#detailsMsg", "Your details are saved.", true);
+  });
+
+  // ---------- Start ----------
+  sb.auth.getSession().then(({ data }) => (data.session ? load() : show("signin")));
+})();
+</script>
+</body>
+</html>

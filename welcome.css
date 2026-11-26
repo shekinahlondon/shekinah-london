@@ -257,3 +257,14 @@ footer b { color: var(--forest); font-weight: 700; }
 .check-card { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 14px; background: var(--white); transition: border-color .18s var(--ease), background .18s var(--ease); }
 .check-card:has(input:checked) { border-color: var(--forest); background: var(--emerald-50); }
 .field.followup { margin-top: 18px; }
+
+/* ---- Children on the welcome form ---- */
+.field.family { margin-top: 12px; }
+.kid { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-top: 12px; background: #FCFBF8; }
+.kid-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: .92rem; color: var(--forest); }
+.kid textarea { min-height: 64px; }
+.addkid { margin-top: 12px; }
+.signin-link { margin: 12px 0 0; font-size: .86rem; color: var(--muted); }
+.signin-link a { color: var(--forest); font-weight: 600; }
+.teens-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.teens-actions .btn-save { margin-top: 0; }
