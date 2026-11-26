@@ -59,5 +59,16 @@ window.SNLPass = (() => {
     ctx.fillText("Your home. Your community. Your journey.", W / 2, H - 64);
     return c.toDataURL("image/png");
   }
-  return { make };
+  // Offline copy of the pass(es) on this phone: just first name + member code, redrawn when needed.
+  const KEY = "snl-passes";
+  function recall() { try { return JSON.parse(localStorage.getItem(KEY) || "[]").filter((x) => x && x.code); } catch { return []; } }
+  function remember(list) {
+    try {
+      const add = (Array.isArray(list) ? list : [list]).filter((x) => x && x.code).map((x) => ({ name: String(x.name || ""), code: String(x.code) }));
+      const keep = recall().filter((x) => !add.some((a) => a.code === x.code));
+      localStorage.setItem(KEY, JSON.stringify([...add, ...keep].slice(0, 6)));
+    } catch {}
+  }
+  function forget() { try { localStorage.removeItem(KEY); } catch {} }
+  return { make, remember, recall, forget };
 })();

@@ -7,6 +7,12 @@
 <meta name="description" content="New to Shekinah Nation London? We'd love to get to know you and help you feel at home.">
 <meta name="theme-color" content="#FAF9F6">
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Shekinah">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="welcome.css">
@@ -294,6 +300,8 @@
           </div>
         </div>
 
+        <div id="installBox"></div>
+
         <div class="done-section">
           <h3>Your My Shekinah page</h3>
           <p id="meText">See your pass, update your details and add your children any time.</p>
@@ -311,6 +319,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="config.js"></script>
 <script src="pass.js"></script>
+<script src="app.js"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -571,6 +580,8 @@
     const name = out.first_name || "friend";
     $("#doneLead").textContent = `Thank you, ${name}. Your details have been received, and we're so glad you're part of the family.`;
 
+    SNLPass.remember({ name: out.first_name, code: out.member_code });
+    SNLApp.mountInstall($("#installBox"));
     SNLPass.make({ name: `${out.first_name}`, code: out.member_code }).then((url) => { $("#passImg").src = url; $("#qrSave").href = url; });
     $("#emailNote").textContent = hasEmail ? "We've also emailed your check-in code to you." : "Lost it? You can get it again from our check-in page.";
 

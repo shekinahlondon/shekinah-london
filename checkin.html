@@ -6,6 +6,12 @@
 <title>Sunday Check-in · My Shekinah</title>
 <meta name="theme-color" content="#FAF9F6">
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Shekinah">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -62,6 +68,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="config.js"></script>
 <script src="pass.js"></script>
+<script src="app.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const rpc = (fn, body) => fetch(`${SNL.SUPABASE_URL}/rest/v1/rpc/${fn}`, {
@@ -102,6 +109,7 @@ $("#qf").addEventListener("submit", async (e) => {
   if (!email || !dob) { msg(m, "Please enter your email and choose your birthday (day and month)."); return; }
   const out = await rpc("my_qr", { p_email: email, p_dob: dob }).catch(() => ({}));
   if (!out.ok) { msg(m, "We couldn't match those details. Please see an usher on Sunday."); return; }
+  SNLPass.remember({ name: out.first_name, code: out.member_code });
   const url = await SNLPass.make({ name: out.first_name, code: out.member_code });
   $("#passImg").src = url; $("#qrSave").href = url;
   $("#qrHi").textContent = `Here you go, ${out.first_name}`;

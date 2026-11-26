@@ -7,6 +7,12 @@
 <meta name="description" content="Your home. Your community. Your journey.">
 <meta name="theme-color" content="#FAF9F6">
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Shekinah">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="welcome.css">
@@ -98,6 +104,18 @@
 
   <div id="loading" class="loading">Loading…</div>
 
+  <!-- ===== Offline: the saved pass ===== -->
+  <section id="offline" hidden>
+    <div class="offline-bar" id="offMsg">You're offline. Here's your saved pass.</div>
+    <div class="switch" id="offSwitch" hidden style="justify-content:center;margin:0 0 14px"></div>
+    <div class="me-card">
+      <h2 id="offHi">My pass</h2>
+      <p class="sub">Show this to an usher when you arrive on Sunday.</p>
+      <div class="pass-wrap"><img class="pass" id="offPass" alt="Your My Shekinah check-in pass"></div>
+      <div class="row-actions" style="justify-content:center"><button type="button" class="btn btn-line btn-sm" id="retry">Try again</button></div>
+    </div>
+  </section>
+
   <!-- ===== Signed in ===== -->
   <section id="app" hidden>
     <div class="hello">
@@ -106,6 +124,8 @@
       <p class="lead" style="margin:0">Your home. Your community. Your journey.</p>
       <div class="switch" id="switch" hidden></div>
     </div>
+
+    <div id="installBox"></div>
 
     <div class="me-card" id="passCard">
       <h2>My pass</h2>
@@ -177,13 +197,22 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="config.js"></script>
 <script src="pass.js"></script>
+<script src="app.js"></script>
 <script>
 (() => {
+  if (!window.supabase) { // library couldn't load (no signal on first open): show the saved pass if there is one
+    const saved = SNLPass.recall(), $o = (x) => document.getElementById(x);
+    ["signin", "loading", "app"].forEach((x) => ($o(x).hidden = true)); $o("offline").hidden = !saved.length;
+    if (saved.length) { $o("offSwitch").hidden = true; $o("offHi").textContent = saved.length > 1 ? `${saved[0].name}'s pass` : "My pass"; SNLPass.make(saved[0]).then((u) => ($o("offPass").src = u)); }
+    else { $o("loading").hidden = false; $o("loading").textContent = "You're offline. Connect to the internet and try again."; }
+    $o("retry").onclick = () => location.reload();
+    return;
+  }
   const sb = supabase.createClient(SNL.SUPABASE_URL, SNL.SUPABASE_KEY, { auth: { persistSession: true, storageKey: "my-shekinah" } });
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const show = (id) => ["signin", "loading", "app"].forEach((x) => ($("#" + x).hidden = x !== id));
+  const show = (id) => ["signin", "loading", "app", "offline"].forEach((x) => ($("#" + x).hidden = x !== id));
   const nice = (iso, o = { day: "numeric", month: "short", year: "numeric" }) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", o);
   function age(dob) { const t = new Date(), b = new Date(dob + "T12:00:00"); let a = t.getFullYear() - b.getFullYear(); if (t.getMonth() < b.getMonth() || (t.getMonth() === b.getMonth() && t.getDate() < b.getDate())) a--; return a; }
   const CB = '<span class="check-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span>';
@@ -218,17 +247,40 @@
     if (error) return err($("#codeErr"), "That code didn't work. Check it, or ask for a new one.");
     err($("#codeErr"), ""); load();
   });
-  $("#signOut").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  $("#signOut").onclick = async () => { SNLPass.forget(); await sb.auth.signOut().catch(() => {}); location.reload(); };
+
+  // ---------- Offline pass ----------
+  const netFail = (e) => !navigator.onLine || /fetch|network|load failed|timed? ?out/i.test(String(e?.message || e || ""));
+  function showOffline(why) {
+    const saved = SNLPass.recall();
+    if (!saved.length) return false;
+    $("#offMsg").textContent = why || "You're offline. Here's your saved pass.";
+    const sw = $("#offSwitch");
+    const draw = (i) => {
+      sw.innerHTML = saved.map((x, j) => `<button type="button" class="${j === i ? "on" : ""}" data-i="${j}">${esc(x.name)}</button>`).join("");
+      $("#offHi").textContent = saved.length > 1 ? `${saved[i].name}'s pass` : "My pass";
+      SNLPass.make({ name: saved[i].name, code: saved[i].code }).then((u) => ($("#offPass").src = u));
+    };
+    sw.hidden = saved.length < 2;
+    sw.onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) draw(+b.dataset.i); };
+    draw(0); show("offline"); return true;
+  }
+  $("#retry").onclick = () => start();
+  addEventListener("online", () => { if (!$("#offline").hidden) start(); });
 
   // ---------- Load ----------
   async function load() {
     show("loading");
-    const [p, s, t] = await Promise.all([
-      sb.rpc("my_shekinah"),
-      sb.from("settings").select("key,value").in("key", ["community_link", "teens_link", "youth_link"]),
-      sb.from("teams").select("id,name,whatsapp_link").eq("active", true).order("sort_order"),
-    ]);
-    if (p.error) { await sb.auth.signOut(); show("signin"); return; }
+    let p, s, t;
+    try {
+      [p, s, t] = await Promise.all([
+        sb.rpc("my_shekinah"),
+        sb.from("settings").select("key,value").in("key", ["community_link", "teens_link", "youth_link"]),
+        sb.from("teams").select("id,name,whatsapp_link").eq("active", true).order("sort_order"),
+      ]);
+    } catch (x) { p = { error: x }; }
+    if (p.error && netFail(p.error) && showOffline("We can't reach the internet right now. Here's your saved pass.")) return;
+    if (p.error) { await sb.auth.signOut().catch(() => {}); show("signin"); return; }
     profiles = p.data || []; teams = t.data || [];
     cfg = Object.fromEntries((s.data || []).map((r) => [r.key, r.value]));
     if (!profiles.length) {
@@ -237,7 +289,10 @@
       return;
     }
     $("#signOut").hidden = false;
+    SNLPass.remember(profiles.map((x) => ({ name: x.first_name, code: x.member_code })));
     show("app"); render();
+    SNLApp.mountInstall($("#installBox"));
+    if (location.hash === "#pass") $("#passCard").scrollIntoView();
   }
 
   function render() {
@@ -418,7 +473,13 @@
   });
 
   // ---------- Start ----------
-  sb.auth.getSession().then(({ data }) => (data.session ? load() : show("signin")));
+  async function start() {
+    if (!navigator.onLine && showOffline()) return;
+    let session = null;
+    try { ({ data: { session } } = await sb.auth.getSession()); } catch (x) { if (showOffline()) return; }
+    if (session) load(); else show("signin");
+  }
+  start();
 })();
 </script>
 </body>

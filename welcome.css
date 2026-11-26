@@ -268,3 +268,16 @@ footer b { color: var(--forest); font-weight: 700; }
 .signin-link a { color: var(--forest); font-weight: 600; }
 .teens-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .teens-actions .btn-save { margin-top: 0; }
+
+/* ===== Installable app ===== */
+.install-card { position: relative; display: flex; gap: 14px; align-items: flex-start; background: #141414; color: #fff; border-radius: 18px; padding: 16px 44px 16px 16px; margin: 0 0 14px; text-align: left; }
+.install-card img { border-radius: 12px; flex: 0 0 auto; }
+.install-card .grow { flex: 1; min-width: 0; }
+.install-card b { display: block; font-size: .98rem; margin-bottom: 2px; }
+.install-card span { display: block; font-size: .86rem; color: #d8d8d8; line-height: 1.45; }
+.install-card span b { display: inline; color: #FFDF2C; font-size: inherit; }
+.install-card .install-go { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 10px; font: 700 .9rem "Plus Jakarta Sans", sans-serif; cursor: pointer; margin-top: 10px; background: #FFDF2C; color: #141414; border: 0; }
+.install-x { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #bbb; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.install-x:hover { background: rgba(255,255,255,.08); color: #fff; }
+.offline-bar { background: #FFF8D6; color: #141414; border-radius: 12px; padding: 10px 14px; font-size: .86rem; font-weight: 500; margin: 0 0 14px; text-align: center; }
+@media (display-mode: standalone) { body { padding-top: env(safe-area-inset-top); } }
