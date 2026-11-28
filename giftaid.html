@@ -83,20 +83,21 @@
 
     <form class="me-card" id="gaForm" novalidate>
       <h2>Your details</h2>
-      <p class="sub">HMRC needs your name and home address to check you're a UK taxpayer.</p>
+      <p class="sub">All fields are required. HMRC needs your name and home address to check you're a UK taxpayer.</p>
       <div style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
-      <div class="field" style="max-width:200px"><label class="label" for="g_title">Title <span class="opt">Optional</span></label>
-        <select id="g_title"><option value="">—</option><option>Mr</option><option>Mrs</option><option>Ms</option><option>Miss</option><option>Mx</option><option>Dr</option><option>Pastor</option><option>Rev</option><option>Prof</option></select></div>
+      <div class="field" style="max-width:200px"><label class="label" for="g_title">Title</label>
+        <select id="g_title"><option value="">—</option><option>Mr</option><option>Mrs</option><option>Ms</option><option>Miss</option><option>Mx</option><option>Dr</option><option>Pastor</option><option>Rev</option><option>Prof</option></select><p class="ferr">Please choose your title.</p></div>
       <div class="row2">
         <div class="field"><label class="label" for="g_first">First name</label><input id="g_first" type="text" autocomplete="given-name" autocapitalize="words"><p class="ferr">Please enter your first name.</p></div>
         <div class="field"><label class="label" for="g_last">Surname</label><input id="g_last" type="text" autocomplete="family-name" autocapitalize="words"><p class="ferr">Please enter your surname.</p></div>
       </div>
       <div class="field"><label class="label" for="g_line1">House number and street</label><input id="g_line1" type="text" autocomplete="address-line1" placeholder="e.g. 12 Rye Lane"><p class="ferr">Please enter your home address.</p></div>
       <div class="row2">
-        <div class="field"><label class="label" for="g_town">Town or city</label><input id="g_town" type="text" autocomplete="address-level2" placeholder="London"></div>
+        <div class="field"><label class="label" for="g_town">Town or city</label><input id="g_town" type="text" autocomplete="address-level2" placeholder="London"><p class="ferr">Please enter your town or city.</p></div>
         <div class="field"><label class="label" for="g_pc">Postcode</label><input id="g_pc" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="SE15 4ST"><p class="ferr">Please enter a UK postcode.</p></div>
       </div>
       <div class="field"><label class="label" for="g_email">Email</label><input id="g_email" type="email" autocomplete="email" inputmode="email"><p class="hint">We'll email you a copy of your declaration.</p><p class="ferr">Please enter a valid email address.</p></div>
+      <div class="field"><label class="label" for="g_phone">Phone number</label><input id="g_phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 07700 900123"><p class="ferr">Please enter a valid phone number.</p></div>
 
       <h2 style="margin-top:22px">Your declaration</h2>
       <p class="sub">Please tick both boxes.</p>
@@ -156,7 +157,7 @@
       if (p) {
         memberId = p.id;
         $("#g_first").value = p.first_name || ""; $("#g_last").value = p.last_name || "";
-        $("#g_line1").value = p.address || ""; $("#g_pc").value = p.postcode || ""; $("#g_email").value = p.email || session.user.email || "";
+        $("#g_line1").value = p.address || ""; $("#g_pc").value = p.postcode || ""; $("#g_email").value = p.email || session.user.email || ""; $("#g_phone").value = p.phone || "";
         $("#g_email").readOnly = true;
       }
       const live = (ga || []).filter((d) => !d.cancelled_at && (!p || d.member_id === p.id || !d.member_id));
@@ -174,13 +175,16 @@
     const v = (id) => $(id).value.trim();
     const pc = v("#g_pc").toUpperCase();
     let bad = false;
+    bad = setErr("#g_title", !$("#g_title").value) || bad;
     bad = setErr("#g_first", !v("#g_first")) || bad;
     bad = setErr("#g_last", !v("#g_last")) || bad;
     bad = setErr("#g_line1", v("#g_line1").length < 3) || bad;
+    bad = setErr("#g_town", v("#g_town").length < 2) || bad;
     bad = setErr("#g_pc", !PC.test(pc)) || bad;
     bad = setErr("#g_email", !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("#g_email"))) || bad;
+    bad = setErr("#g_phone", !/^\+?[\d\s()-]{10,20}$/.test(v("#g_phone")) || v("#g_phone").replace(/\D/g, "").length < 10) || bad;
     const msg = $("#gMsg"); msg.hidden = true;
-    if (bad) { const f = document.querySelector(".field.invalid input"); if (f) f.focus(); return; }
+    if (bad) { const f = document.querySelector(".field.invalid input, .field.invalid select"); if (f) f.focus(); return; }
     if (/&|\band\b|\+/i.test(v("#g_first"))) { msg.textContent = "Gift Aid is one person per form, so please enter just your own name. Your partner can fill in their own."; msg.hidden = false; return; }
     if (!$("#g_agree").checked || !$("#g_tax").checked) { msg.textContent = "Please tick both boxes to make your declaration."; msg.hidden = false; return; }
     const btn = $("#gSubmit"); btn.disabled = true; btn.textContent = "Sending…";
@@ -189,7 +193,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: SNL.SUPABASE_KEY, Authorization: "Bearer " + (token || SNL.SUPABASE_KEY) },
         body: JSON.stringify({ title: $("#g_title").value, first_name: v("#g_first"), last_name: v("#g_last"),
-          address: [v("#g_line1"), v("#g_town")].filter(Boolean).join(", "), postcode: pc, email: v("#g_email"),
+          address: [v("#g_line1"), v("#g_town")].filter(Boolean).join(", "), postcode: pc, email: v("#g_email"), phone: v("#g_phone"),
           agree: true, taxpayer: true, member_id: memberId, website: $("#website").value }),
       });
       const out = await r.json().catch(() => ({}));
