@@ -38,8 +38,11 @@
   .tick b { font-weight: 700; }
   .decl .tax { font-size: 9.5pt; line-height: 1.5; margin: 3mm 0 0 calc(8mm + 12px); }
 
+  .church { display: flex; align-items: center; gap: 8px; font-size: 10pt; margin: 0 0 1mm; }
+  .church b { margin-right: 6px; }
+  .church .sq { width: 5.5mm; height: 5.5mm; border: 1.8px solid var(--ink); border-radius: 2px; display: inline-block; margin-left: 10px; }
   .fields { display: grid; grid-template-columns: 30mm 1fr 1fr; gap: 0 6mm; }
-  .f { display: flex; flex-direction: column; justify-content: flex-end; min-height: 11.5mm; border-bottom: 1.3px solid var(--ink); padding-bottom: 1.5mm; }
+  .f { display: flex; flex-direction: column; justify-content: flex-end; min-height: 10.8mm; border-bottom: 1.3px solid var(--ink); padding-bottom: 1.5mm; }
   .f span { font-size: 8.5pt; font-weight: 600; color: var(--muted); margin-bottom: auto; padding-top: 1mm; }
   .full { grid-column: 1 / -1; }
   .two { grid-column: span 2; }
@@ -64,14 +67,14 @@
 </style>
 </head>
 <body>
-<div class="bar noprint"><a href="giftaid">Fill it in online instead</a><button type="button" onclick="print()">Print this form</button></div>
+<div class="bar noprint"><a href="https://shekinahnation.github.io/giftaid/">Fill it in online instead</a><button type="button" onclick="print()">Print this form</button></div>
 <main class="sheet">
   <header class="head">
     <img src="logo.png" alt="Shekinah Nation">
     <div class="t">
       <span class="eyebrow">Gift Aid Declaration</span>
       <h1>Make your giving go further</h1>
-      <p>For gifts to Shekinah Nation · past, present and future donations</p>
+      <p>For gifts to Shekinah Nation · London and Leicester · past, present and future donations</p>
     </div>
   </header>
 
@@ -94,6 +97,7 @@
   </div>
 
   <h2>My details</h2>
+  <div class="church"><b>My church:</b><span class="sq"></span> London <span class="sq"></span> Leicester</div>
   <div class="fields">
     <div class="f"><span>Title</span></div>
     <div class="f"><span>First name or initial(s)</span></div>
@@ -115,7 +119,7 @@
 
   <div class="online">
     <img id="qr" alt="QR code for the online Gift Aid form">
-    <p><b>Prefer to do it on your phone?</b> Scan the code or visit <b>members.shekinahnationlondon.com/giftaid</b>. You'll get an emailed copy, and you can manage it any time on My Shekinah.<br>Please hand this form to the welcome team or an usher. Questions: hello@shekinahnationlondon.com</p>
+    <p><b>Prefer to do it on your phone?</b> Scan the code or visit <b>shekinahnation.github.io/giftaid</b>. You'll get an emailed copy straight away.<br>Please hand this form to the welcome team or an usher at your church.</p>
   </div>
 
   <div class="office">
@@ -125,7 +129,7 @@
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-  try { const q = qrcode(0, "M"); q.addData("https://members.shekinahnationlondon.com/giftaid"); q.make(); document.getElementById("qr").src = q.createDataURL(8, 0); } catch {}
+  try { const q = qrcode(0, "M"); q.addData("https://shekinahnation.github.io/giftaid/"); q.make(); document.getElementById("qr").src = q.createDataURL(8, 0); } catch {}
 </script>
 </body>
 </html>
