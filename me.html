@@ -151,6 +151,12 @@
       <div id="groups"></div>
     </div>
 
+    <div class="me-card" id="giftCard">
+      <h2>Gift Aid</h2>
+      <p class="sub">If you pay UK tax, the church can claim 25p extra for every £1 you give, at no cost to you.</p>
+      <div id="giftAid"></div>
+    </div>
+
     <div class="me-card">
       <h2>My Sundays</h2>
       <div id="sundays"></div>
@@ -216,6 +222,7 @@
   const nice = (iso, o = { day: "numeric", month: "short", year: "numeric" }) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", o);
   function age(dob) { const t = new Date(), b = new Date(dob + "T12:00:00"); let a = t.getFullYear() - b.getFullYear(); if (t.getMonth() < b.getMonth() || (t.getMonth() === b.getMonth() && t.getDate() < b.getDate())) a--; return a; }
   const CB = '<span class="check-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span>';
+  let giftAid = [];
   let profiles = [], cur = 0, cfg = {}, teams = [], pendingEmail = "";
   const P = () => profiles[cur];
 
@@ -282,6 +289,7 @@
     if (p.error && netFail(p.error) && showOffline("We can't reach the internet right now. Here's your saved pass.")) return;
     if (p.error) { await sb.auth.signOut().catch(() => {}); show("signin"); return; }
     profiles = p.data || []; teams = t.data || [];
+    try { const g = await sb.rpc("my_gift_aid"); giftAid = g.data || []; } catch { giftAid = []; }
     cfg = Object.fromEntries((s.data || []).map((r) => [r.key, r.value]));
     if (!profiles.length) {
       show("signin"); $("#signOut").hidden = false;
@@ -303,7 +311,31 @@
     sw.innerHTML = profiles.map((x, i) => `<button type="button" class="${i === cur ? "on" : ""}" data-i="${i}">${esc(x.first_name)}</button>`).join("");
     sw.onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) { cur = +b.dataset.i; render(); } };
     SNLPass.make({ name: m.first_name, code: m.member_code }).then((u) => { $("#passImg").src = u; $("#passSave").href = u; });
-    renderKids(); renderGroups(); renderSundays(); renderDetails();
+    renderKids(); renderGroups(); renderSundays(); renderDetails(); renderGiftAid();
+  }
+
+  // ---------- Gift Aid ----------
+  function renderGiftAid() {
+    const m = P();
+    const mine = giftAid.filter((d) => d.member_id === m.id || (!d.member_id && profiles.length === 1));
+    const live = mine.find((d) => !d.cancelled_at);
+    const box = $("#giftAid");
+    if (live) {
+      box.innerHTML = `<div class="grp"><div class="kidav" style="background:#EAF5EF;color:#1E6B45">✓</div><div class="grow"><b>Gift Aid is on</b>
+        <small>Declared ${nice(live.declared_at.slice(0, 10))}. Covers your giving from 4 years before that date onwards.</small></div></div>
+        <div class="row-actions"><a class="btn btn-line btn-sm" href="giftaid?p=${m.id}">Update my name or address</a><button type="button" class="linkbtn" id="gaCancel">Cancel my declaration</button></div>
+        <div class="msg" id="gaMsg" hidden></div>`;
+      $("#gaCancel").onclick = async () => {
+        if (!confirm("Cancel your Gift Aid declaration? The church won't claim Gift Aid on anything you give from today.")) return;
+        const r = await sb.rpc("cancel_my_gift_aid", { p_id: live.id });
+        if (r.error) { const g = $("#gaMsg"); g.className = "msg err"; g.textContent = "Couldn't cancel just now. Please try again or email us."; g.hidden = false; return; }
+        live.cancelled_at = new Date().toISOString(); renderGiftAid();
+      };
+    } else {
+      box.innerHTML = `${mine.length ? '<p class="muted small" style="margin:0 0 10px">Your previous declaration was cancelled.</p>' : ""}
+        <a class="btn btn-dark btn-sm" href="giftaid?p=${m.id}">Add Gift Aid</a>
+        <p class="muted small" style="margin:10px 0 0">One form covers the last 4 years and everything you give from now on.</p>`;
+    }
   }
 
   // ---------- Family ----------

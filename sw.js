@@ -1,6 +1,6 @@
 // My Shekinah service worker: makes the site installable and keeps the pass working offline.
-const VERSION = "snl-v1";
-const CORE = ["./", "./me", "./checkin", "welcome.css", "style.css", "config.js", "pass.js", "app.js", "logo.png",
+const VERSION = "snl-v2";
+const CORE = ["./", "./me", "./checkin", "./giftaid", "welcome.css", "style.css", "config.js", "pass.js", "app.js", "logo.png",
   "icons/icon-192.png", "icons/apple-touch-icon.png", "manifest.webmanifest"];
 const LIBS = ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
   "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"];

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gift Aid · Shekinah Nation London</title>
+<meta name="description" content="Make your giving go further. Add 25p to every £1 you give, at no cost to you.">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Shekinah">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="welcome.css">
+<style>
+  .me-wrap { max-width: 620px; margin: 0 auto; padding: 18px 12px 40px; }
+  .me-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 14px; }
+  .me-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--forest); }
+  .me-brand img { width: 44px; height: 44px; }
+  .me-brand b { display: block; font-size: .95rem; letter-spacing: .02em; }
+  .me-brand span { font-size: .78rem; color: var(--muted); }
+  .me-card { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px; margin: 0 0 14px; }
+  @media (min-width: 560px) { .me-card { padding: 26px 28px; } }
+  .me-card h2 { font-size: 1.3rem; margin: 0 0 4px; }
+  .me-card > .sub { margin: 0 0 16px; color: var(--muted); font-size: .9rem; }
+  .ga-hero { background: #141414; color: #fff; border-radius: 22px; padding: 26px 22px; margin: 0 0 14px; }
+  .ga-hero .eyebrow { color: #FFDF2C; }
+  .ga-hero h1 { color: #fff; margin: 0 0 8px; }
+  .ga-hero p { color: #d8d8d8; margin: 0; font-size: .97rem; line-height: 1.55; }
+  .boost { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+  .boost div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 12px 10px; text-align: center; }
+  .boost b { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 1.35rem; color: #FFDF2C; line-height: 1.1; }
+  .boost span { font-size: .76rem; color: #bdbdbd; line-height: 1.3; display: block; margin-top: 4px; }
+  .who { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .who li { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; line-height: 1.5; }
+  .who li::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #FFDF2C; border: 1.5px solid #141414; margin-top: 7px; }
+  .decl { border: 1.5px solid #141414; border-radius: 16px; padding: 16px; background: #FFFBEA; display: grid; gap: 14px; margin-top: 6px; }
+  .decl .check { font-size: .92rem; }
+  .row-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+  .msg { border-radius: 10px; padding: 10px 12px; font-size: .88rem; font-weight: 500; margin-top: 12px; }
+  .msg.ok { background: #EAF5EF; color: #1E6B45; }
+  .msg.err { background: var(--err-50); color: var(--err); }
+  .small { font-size: .84rem; } .muted { color: var(--muted); } .center { text-align: center; }
+  .fine { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+  .fine ul { margin: 6px 0 10px; padding-left: 18px; }
+  .done-icon { width: 64px; height: 64px; border-radius: 50%; background: #FFDF2C; display: grid; place-items: center; margin: 0 auto 12px; }
+  .already { background: #EAF5EF; color: #1E6B45; border-radius: 14px; padding: 14px 16px; font-size: .9rem; margin: 0 0 14px; }
+  .btn-line { background: var(--white); color: var(--forest); border: 1.5px solid var(--forest); height: 44px; padding: 0 18px; font-size: .92rem; border-radius: 12px; }
+  @media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="me-wrap">
+  <header class="me-top">
+    <a class="me-brand" href="me"><img src="logo.png" alt="" width="44" height="44"><span><b>My Shekinah</b>Shekinah Nation London</span></a>
+  </header>
+
+  <section id="formView">
+    <div class="ga-hero">
+      <p class="eyebrow">Gift Aid</p>
+      <h1>Make your giving go further</h1>
+      <p>If you pay UK tax, Gift Aid lets the church claim an extra 25p from the government for every £1 you give. It costs you nothing, and one form covers everything you've given in the last 4 years and everything you give from now on.</p>
+      <div class="boost" aria-label="Examples">
+        <div><b>£1.25</b><span>for every £1 you give</span></div>
+        <div><b>+£150</b><span>a year on £50 a month</span></div>
+        <div><b>4 years</b><span>of past giving counts too</span></div>
+      </div>
+    </div>
+
+    <div class="me-card">
+      <h2>Is this for me?</h2>
+      <ul class="who" style="margin-top:12px">
+        <li><span><b>Yes, if you pay UK Income Tax or Capital Gains Tax</b> of at least as much as the Gift Aid on your giving (25p for every £1).</span></li>
+        <li><span><b>Just joined?</b> Fill it in now and every gift from today counts.</span></li>
+        <li><span><b>Been giving for a while?</b> This also covers what you've given in the past 4 years.</span></li>
+        <li><span><b>One person per form.</b> If you give as a couple, you each fill in your own.</span></li>
+      </ul>
+    </div>
+
+    <div id="already" class="already" hidden></div>
+
+    <form class="me-card" id="gaForm" novalidate>
+      <h2>Your details</h2>
+      <p class="sub">HMRC needs your name and home address to check you're a UK taxpayer.</p>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
+      <div class="field" style="max-width:200px"><label class="label" for="g_title">Title <span class="opt">Optional</span></label>
+        <select id="g_title"><option value="">—</option><option>Mr</option><option>Mrs</option><option>Ms</option><option>Miss</option><option>Mx</option><option>Dr</option><option>Pastor</option><option>Rev</option><option>Prof</option></select></div>
+      <div class="row2">
+        <div class="field"><label class="label" for="g_first">First name</label><input id="g_first" type="text" autocomplete="given-name" autocapitalize="words"><p class="ferr">Please enter your first name.</p></div>
+        <div class="field"><label class="label" for="g_last">Surname</label><input id="g_last" type="text" autocomplete="family-name" autocapitalize="words"><p class="ferr">Please enter your surname.</p></div>
+      </div>
+      <div class="field"><label class="label" for="g_line1">House number and street</label><input id="g_line1" type="text" autocomplete="address-line1" placeholder="e.g. 12 Rye Lane"><p class="ferr">Please enter your home address.</p></div>
+      <div class="row2">
+        <div class="field"><label class="label" for="g_town">Town or city</label><input id="g_town" type="text" autocomplete="address-level2" placeholder="London"></div>
+        <div class="field"><label class="label" for="g_pc">Postcode</label><input id="g_pc" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="SE15 4ST"><p class="ferr">Please enter a UK postcode.</p></div>
+      </div>
+      <div class="field"><label class="label" for="g_email">Email</label><input id="g_email" type="email" autocomplete="email" inputmode="email"><p class="hint">We'll email you a copy of your declaration.</p><p class="ferr">Please enter a valid email address.</p></div>
+
+      <h2 style="margin-top:22px">Your declaration</h2>
+      <p class="sub">Please tick both boxes.</p>
+      <div class="decl">
+        <label class="check"><input type="checkbox" id="g_agree"><span class="check-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span>
+          <span><b>I want to Gift Aid any donations I make in the future or have made in the past 4 years to <span class="charity">Shekinah Nation</span>.</b></span></label>
+        <label class="check"><input type="checkbox" id="g_tax"><span class="check-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span>
+          <span>I am a UK taxpayer and understand that if I pay less Income Tax and/or Capital Gains Tax than the amount of Gift Aid claimed on all my donations in that tax year it is my responsibility to pay any difference.</span></label>
+      </div>
+      <div class="msg err" id="gMsg" hidden></div>
+      <div class="row-actions"><button class="btn btn-primary" id="gSubmit" style="max-width:none;margin:0">Make my Gift Aid declaration</button></div>
+
+      <div class="fine" style="margin-top:18px">
+        <b>Please let us know if you:</b>
+        <ul><li>want to cancel this declaration</li><li>change your name or home address</li><li>no longer pay enough tax on your income and/or capital gains</li></ul>
+        If you pay Income Tax at the higher or additional rate and want to receive the additional tax relief due to you, you must include all your Gift Aid donations on your Self Assessment tax return or ask HM Revenue and Customs to adjust your tax code.
+        <br><br>We use these details only to claim Gift Aid from HMRC, and keep them for as long as HMRC requires. Email <a href="mailto:hello@shekinahnationlondon.com">hello@shekinahnationlondon.com</a> with any questions.
+      </div>
+    </form>
+  </section>
+
+  <section id="doneView" hidden>
+    <div class="me-card center">
+      <div class="done-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></div>
+      <h1 id="doneHi">Thank you</h1>
+      <p class="lead" id="doneMsg">Every £1 you give is now worth £1.25 to the church.</p>
+      <div class="row-actions" style="justify-content:center"><a class="btn btn-line" href="me">Go to My Shekinah</a><button type="button" class="btn btn-line" id="another">Fill in another form</button></div>
+      <p class="small muted" style="margin-top:16px">Giving as a couple? Your partner can fill in their own form.</p>
+    </div>
+  </section>
+
+  <footer><b>Shekinah Nation London</b> · Gift Aid is claimed by Shekinah Nation, registered charity 1206699</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const PC = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/;
+  let token = null, memberId = null;
+
+  // Signed in on My Shekinah? Prefill and link to their record.
+  const sb = window.supabase ? supabase.createClient(SNL.SUPABASE_URL, SNL.SUPABASE_KEY, { auth: { storageKey: "my-shekinah", persistSession: true } }) : null;
+  (async () => {
+    if (!sb) return;
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return;
+      token = session.access_token;
+      const [{ data: me }, { data: ga }] = await Promise.all([sb.rpc("my_shekinah"), sb.rpc("my_gift_aid")]);
+      const people = (me && (me.profiles || me.members)) || (Array.isArray(me) ? me : me ? [me] : []);
+      const wanted = new URLSearchParams(location.search).get("p");
+      const p = people.find((x) => x.id === wanted) || people[0];
+      if (p) {
+        memberId = p.id;
+        $("#g_first").value = p.first_name || ""; $("#g_last").value = p.last_name || "";
+        $("#g_line1").value = p.address || ""; $("#g_pc").value = p.postcode || ""; $("#g_email").value = p.email || session.user.email || "";
+        $("#g_email").readOnly = true;
+      }
+      const live = (ga || []).filter((d) => !d.cancelled_at && (!p || d.member_id === p.id || !d.member_id));
+      if (live.length) {
+        const when = new Date(live[0].declared_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+        $("#already").innerHTML = `<b>You already have a Gift Aid declaration</b>, made on ${when}. Thank you! You only need to fill this in again if your name or address has changed.`;
+        $("#already").hidden = false;
+      }
+    } catch {}
+  })();
+
+  function setErr(id, bad) { $(id).closest(".field").classList.toggle("invalid", bad); return bad; }
+  $("#gaForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = (id) => $(id).value.trim();
+    const pc = v("#g_pc").toUpperCase();
+    let bad = false;
+    bad = setErr("#g_first", !v("#g_first")) || bad;
+    bad = setErr("#g_last", !v("#g_last")) || bad;
+    bad = setErr("#g_line1", v("#g_line1").length < 3) || bad;
+    bad = setErr("#g_pc", !PC.test(pc)) || bad;
+    bad = setErr("#g_email", !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("#g_email"))) || bad;
+    const msg = $("#gMsg"); msg.hidden = true;
+    if (bad) { const f = document.querySelector(".field.invalid input"); if (f) f.focus(); return; }
+    if (/&|\band\b|\+/i.test(v("#g_first"))) { msg.textContent = "Gift Aid is one person per form, so please enter just your own name. Your partner can fill in their own."; msg.hidden = false; return; }
+    if (!$("#g_agree").checked || !$("#g_tax").checked) { msg.textContent = "Please tick both boxes to make your declaration."; msg.hidden = false; return; }
+    const btn = $("#gSubmit"); btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const r = await fetch(SNL.SUPABASE_URL + "/functions/v1/gift-aid", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: SNL.SUPABASE_KEY, Authorization: "Bearer " + (token || SNL.SUPABASE_KEY) },
+        body: JSON.stringify({ title: $("#g_title").value, first_name: v("#g_first"), last_name: v("#g_last"),
+          address: [v("#g_line1"), v("#g_town")].filter(Boolean).join(", "), postcode: pc, email: v("#g_email"),
+          agree: true, taxpayer: true, member_id: memberId, website: $("#website").value }),
+      });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok || !out.ok) throw new Error(out.error || "Sorry, something went wrong. Please try again.");
+      $("#doneHi").textContent = `Thank you, ${v("#g_first")}`;
+      $("#doneMsg").innerHTML = `Every £1 you give is now worth £1.25 to the church.${out.emailed ? ` We've emailed a copy to <b>${esc(v("#g_email"))}</b>.` : ""}`;
+      $("#formView").hidden = true; $("#doneView").hidden = false; scrollTo(0, 0);
+    } catch (x) {
+      msg.textContent = x.message; msg.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = "Make my Gift Aid declaration"; }
+  });
+  $("#another").onclick = () => { if (token) { location.reload(); return; } $("#gaForm").reset(); $("#doneView").hidden = true; $("#formView").hidden = false; scrollTo(0, 0); };
+})();
+</script>
+</body>
+</html>

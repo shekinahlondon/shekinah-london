@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Aid Declaration · Shekinah Nation</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --ink: #141414; --yellow: #FFDF2C; --muted: #5f5f5a; --line: #141414; --soft: #FFF8D6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e9e7e1; color: var(--ink); font-family: "Plus Jakarta Sans", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 12px auto; background: #fff; padding: 11mm 14mm 9mm; display: flex; flex-direction: column; }
+  @media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; height: 297mm; min-height: 0; overflow: hidden; } .noprint { display: none !important; } }
+  @media screen and (max-width: 820px) { .sheet { width: 100%; min-height: 0; padding: 22px 18px; margin: 0; } }
+
+  .head { display: flex; align-items: center; gap: 16px; padding-bottom: 4mm; border-bottom: 2.5px solid var(--ink); }
+  .head img { width: 21mm; height: 21mm; }
+  .head .t { flex: 1; }
+  .eyebrow { font-size: 8.5pt; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); background: var(--yellow); display: inline-block; padding: 2px 8px; border-radius: 4px; }
+  h1 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 25pt; line-height: 1.05; margin: 6px 0 2px; }
+  .head p { margin: 0; font-size: 9.5pt; color: var(--muted); }
+
+  .boost { display: flex; gap: 14px; align-items: center; background: var(--ink); color: #fff; border-radius: 12px; padding: 3.5mm 5mm; margin: 4mm 0 3mm; }
+  .boost .big { font-family: "Fraunces", Georgia, serif; font-size: 22pt; color: var(--yellow); line-height: 1; white-space: nowrap; }
+  .boost p { margin: 0; font-size: 9.5pt; line-height: 1.5; color: #e5e5e5; }
+  .boost b { color: #fff; }
+
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 8mm; margin: 0 0 2mm; padding: 0; list-style: none; font-size: 9pt; line-height: 1.45; }
+  .who li { display: flex; gap: 7px; }
+  .who li::before { content: ""; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); border: 1.3px solid var(--ink); margin-top: 4px; }
+
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .1em; margin: 3.5mm 0 2mm; }
+  .decl { border: 2px solid var(--ink); border-radius: 12px; padding: 4mm 5mm; background: var(--soft); }
+  .tick { display: flex; gap: 12px; align-items: flex-start; font-size: 10.5pt; line-height: 1.45; }
+  .box { flex: 0 0 auto; width: 8mm; height: 8mm; border: 2px solid var(--ink); border-radius: 3px; background: #fff; }
+  .tick b { font-weight: 700; }
+  .decl .tax { font-size: 9.5pt; line-height: 1.5; margin: 3mm 0 0 calc(8mm + 12px); }
+
+  .fields { display: grid; grid-template-columns: 30mm 1fr 1fr; gap: 0 6mm; }
+  .f { display: flex; flex-direction: column; justify-content: flex-end; min-height: 11.5mm; border-bottom: 1.3px solid var(--ink); padding-bottom: 1.5mm; }
+  .f span { font-size: 8.5pt; font-weight: 600; color: var(--muted); margin-bottom: auto; padding-top: 1mm; }
+  .full { grid-column: 1 / -1; }
+  .two { grid-column: span 2; }
+  .hint { font-size: 8pt; color: var(--muted); margin: 1.5mm 0 0; }
+
+  .notify { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 3.5mm; font-size: 8.6pt; line-height: 1.5; }
+  .notify ul { margin: 1mm 0 0; padding-left: 15px; }
+  .notify p { margin: 0; }
+  .online { display: flex; gap: 10px; align-items: center; border: 1.3px dashed var(--ink); border-radius: 10px; padding: 2.5mm 3mm; margin-top: 3mm; }
+  .online img { width: 19mm; height: 19mm; }
+  .online p { margin: 0; font-size: 8.8pt; line-height: 1.45; }
+
+  .office { margin-top: auto; padding-top: 3mm; }
+  .office .in { border: 1.3px solid #9a9a94; border-radius: 8px; padding: 2.5mm 4mm; display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 0 5mm; align-items: end; font-size: 8pt; color: var(--muted); }
+  .office .in b { color: var(--ink); text-transform: uppercase; letter-spacing: .08em; font-size: 7.5pt; }
+  .office .in div { border-bottom: 1px solid #9a9a94; padding-bottom: 1mm; }
+  .foot { text-align: center; font-size: 8pt; color: var(--muted); margin-top: 3mm; }
+
+  .bar { max-width: 210mm; margin: 12px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-family: "Plus Jakarta Sans", sans-serif; }
+  .bar a, .bar button { font: 700 14px "Plus Jakarta Sans", sans-serif; border-radius: 10px; padding: 10px 16px; border: 0; cursor: pointer; text-decoration: none; }
+  .bar button { background: var(--ink); color: #fff; } .bar a { background: var(--yellow); color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="bar noprint"><a href="giftaid">Fill it in online instead</a><button type="button" onclick="print()">Print this form</button></div>
+<main class="sheet">
+  <header class="head">
+    <img src="logo.png" alt="Shekinah Nation">
+    <div class="t">
+      <span class="eyebrow">Gift Aid Declaration</span>
+      <h1>Make your giving go further</h1>
+      <p>For gifts to Shekinah Nation · past, present and future donations</p>
+    </div>
+  </header>
+
+  <div class="boost">
+    <div class="big">+25p</div>
+    <p><b>Boost your giving by 25p of Gift Aid for every £1 you give, at no cost to you.</b> Gift Aid is reclaimed by the charity from the tax you pay for the current tax year. Your address is needed to identify you as a current UK taxpayer.</p>
+  </div>
+
+  <ul class="who">
+    <li><span><b>Just joined?</b> This form covers everything you give from today.</span></li>
+    <li><span><b>Been giving a while?</b> It also covers what you've given in the past 4 years.</span></li>
+    <li><span><b>One person per form.</b> Couples giving together each fill in their own.</span></li>
+    <li><span><b>Only one form needed.</b> It lasts until you tell us to stop.</span></li>
+  </ul>
+
+  <h2>In order to Gift Aid your donations you must tick the box below</h2>
+  <div class="decl">
+    <div class="tick"><span class="box" aria-hidden="true"></span><span><b>I want to Gift Aid any donations I make in the future or have made in the past 4 years to Shekinah Nation.</b></span></div>
+    <p class="tax">I am a UK taxpayer and understand that if I pay less Income Tax and/or Capital Gains Tax than the amount of Gift Aid claimed on all my donations in that tax year it is my responsibility to pay any difference.</p>
+  </div>
+
+  <h2>My details</h2>
+  <div class="fields">
+    <div class="f"><span>Title</span></div>
+    <div class="f"><span>First name or initial(s)</span></div>
+    <div class="f"><span>Surname</span></div>
+    <div class="f full"><span>Full home address</span></div>
+    <div class="f full"><span>&nbsp;</span></div>
+    <div class="f two" style="grid-column:1 / span 2"><span>Email (optional, for your copy)</span></div>
+    <div class="f"><span>Postcode</span></div>
+    <div class="f two" style="grid-column:1 / span 2"><span>Signature (optional)</span></div>
+    <div class="f"><span>Date</span></div>
+  </div>
+
+  <div class="notify">
+    <div><b>Please notify the church if you:</b>
+      <ul><li>want to cancel this declaration</li><li>change your name or home address</li><li>no longer pay sufficient tax on your income and/or capital gains</li></ul>
+    </div>
+    <p>If you pay Income Tax at the higher or additional rate and want to receive the additional tax relief due to you, you must include all your Gift Aid donations on your Self Assessment tax return or ask HM Revenue and Customs to adjust your tax code.</p>
+  </div>
+
+  <div class="online">
+    <img id="qr" alt="QR code for the online Gift Aid form">
+    <p><b>Prefer to do it on your phone?</b> Scan the code or visit <b>members.shekinahnationlondon.com/giftaid</b>. You'll get an emailed copy, and you can manage it any time on My Shekinah.<br>Please hand this form to the welcome team or an usher. Questions: hello@shekinahnationlondon.com</p>
+  </div>
+
+  <div class="office">
+    <div class="in"><b>Office use</b><div>Recorded by</div><div>Date recorded</div><div>Filed in</div></div>
+    <p class="foot">Shekinah Nation · Registered charity 1206699 · We use these details only to claim Gift Aid from HMRC and keep them for as long as HMRC requires.</p>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  try { const q = qrcode(0, "M"); q.addData("https://members.shekinahnationlondon.com/giftaid"); q.make(); document.getElementById("qr").src = q.createDataURL(8, 0); } catch {}
+</script>
+</body>
+</html>
